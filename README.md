@@ -5,7 +5,7 @@ A repository for the free jam version of 8-Colors Star Guardians, which can be p
 The game project was created in Godot 4.0, but should be able to be opened in later versions of Godot. This repository contains the scripts, the sprites and the music of the game.
 
 # License
-The code is licensed under a **GNU GPL3 License**. The assets (music, sprites, sound effects) are released under their original license:
+The scripts (**.gd**) are licensed under the **GNU Public License 3**. The assets (music, sprites, sound effects) are released under their original license. The **.tres** and **.tscn** files are all rights reserved and can be only used for private use.
 
 ## Sprites
 All sprites (characters, backgrounds, portraits...) are "all rights reserved". You can use them on your own machine, but not distribute them or use them in other projects. 
@@ -13,9 +13,9 @@ All sprites (characters, backgrounds, portraits...) are "all rights reserved". Y
 ## Music
 * "GOGO.mp3" and "menu.ogg" by BLAST HARBOUR - All rights reserved
 
-* "GOGO3,mp3" by BLAST HARBOUR, with guitar solo from Yeszo - All rights reserved
+* "GOGO3.mp3" by BLAST HARBOUR, with guitar solo from Yeszo - All rights reserved
 
-* "Dies Irae" by Yeszo - All rights reserved
+* "Dies Irae.ogg" by Yeszo - All rights reserved
 
 The full soundtrack is available for download for free [on BandCamp](https://blast-harbour.bandcamp.com/album/8-colors-star-guardians)
 
