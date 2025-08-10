@@ -1,0 +1,30 @@
+The sound effects are *not* included in this repository because of licensing issues. As such, the game will probably not play when compiled or will throw out error messages. I apologise for the inconvenience but I'd rather not upset the rightholders that so graciously provided the resources.
+
+You can download all the relevant sounds from these two websites:
+
+* https://soundeffect-lab.info/sound/button/ (various menu sounds)
+
+	* you need to place a sound called Cursor.ogg, one called Decision.ogg and one called Cancel.ogg in the **sounds** folder. 
+	It is not necessary for them to be the same I used, as long as those exist
+
+* https://osabisi.sakura.ne.jp/m2/tm4/se_001.html ("FREE" SOUNDS)
+	* place the following sounds in the **sounds** folder:
+
+	* tm2_bom000.ogg
+	* tm2_bom003.ogg
+	* tm2_eat001r.ogg
+	* tm2_hit002.ogg
+	* tm2_hit004.ogg
+	* tm2_hit005.ogg
+	* tm2_laser002.ogg
+	* tm2_lightning000.ogg
+	* tm2_mind000.ogg
+	* tm2_mind001.ogg
+	* tm2_slash003.ogg
+	* tm2_sonic003.ogg
+	* tm2_sonic004.ogg
+	* tm2_sonic005.ogg
+	* tm2_swing000.ogg
+	* tm2_swing001.ogg
+	* tm2_swing002.ogg
+	* tm2_swing003.ogg

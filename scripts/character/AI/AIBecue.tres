@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://803322u1kjtv"]
+
+[ext_resource type="Script" path="res://scripts/character/AI/AIBecue.gd" id="1_arx0t"]
+
+[resource]
+script = ExtResource("1_arx0t")

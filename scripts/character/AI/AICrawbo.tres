@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://l6r5hh4at18k"]
+
+[ext_resource type="Script" path="res://scripts/character/AI/AICrawbo.gd" id="1_hjw5m"]
+
+[resource]
+script = ExtResource("1_hjw5m")

@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://3ji4g56c7bcx"]
+
+[ext_resource type="Script" path="res://scripts/scenes/intro_scene.gd" id="1_ooe1p"]
+[ext_resource type="Texture2D" uid="uid://kuyfkj2itihl" path="res://sprites/blackBG.png" id="2_kw5n3"]
+[ext_resource type="Texture2D" uid="uid://iagv5pb2hieq" path="res://sprites/mondhase.png" id="3_65fc4"]
+[ext_resource type="Texture2D" uid="uid://blpidnycgkjcf" path="res://sprites/ajd.png" id="4_tanpp"]
+[ext_resource type="PackedScene" uid="uid://cxnie57mlrcq1" path="res://nodes/scenes/transition1Shader.tscn" id="5_dbyci"]
+
+[node name="intro_scene" type="Node"]
+script = ExtResource("1_ooe1p")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(480, 270)
+texture = ExtResource("2_kw5n3")
+
+[node name="MondhaseLogo" type="Sprite2D" parent="."]
+position = Vector2(480, 270)
+texture = ExtResource("3_65fc4")
+
+[node name="AJD" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(480, 270)
+texture = ExtResource("4_tanpp")
+
+[node name="SceneTransition" parent="." instance=ExtResource("5_dbyci")]

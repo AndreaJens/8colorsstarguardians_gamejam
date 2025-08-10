@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dh6qg8asn7xh0"]
+
+[ext_resource type="Script" path="res://scripts/character/AI/AIPflanz.gd" id="1_m5inu"]
+
+[resource]
+script = ExtResource("1_m5inu")

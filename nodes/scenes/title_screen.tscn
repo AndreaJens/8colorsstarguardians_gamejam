@@ -1,0 +1,115 @@
+[gd_scene load_steps=18 format=3 uid="uid://d0k5s1302gxs7"]
+
+[ext_resource type="Script" path="res://scripts/scenes/title_screen.gd" id="1_3iebe"]
+[ext_resource type="Texture2D" uid="uid://bofhe7c6jur55" path="res://sprites/backgroundBase2.png" id="1_07b0a"]
+[ext_resource type="AudioStream" uid="uid://ceq00su2y2csp" path="res://sounds/Decision.ogg" id="2_afsll"]
+[ext_resource type="PackedScene" uid="uid://q1xgnpn5acm6" path="res://ui/color_button.tscn" id="4_1mxvs"]
+[ext_resource type="PackedScene" uid="uid://pbvk630mfjk8" path="res://nodes/monsters/buramba.tscn" id="4_6kp53"]
+[ext_resource type="AudioStream" uid="uid://dee4lisdi4j46" path="res://music/GOGO.mp3" id="5_b5m2u"]
+[ext_resource type="PackedScene" uid="uid://bcy11fxob6uhb" path="res://nodes/monsters/kachukko.tscn" id="5_tf5nl"]
+[ext_resource type="PackedScene" uid="uid://b8lrcxs5myj7o" path="res://nodes/monsters/zawaspu.tscn" id="6_4f47s"]
+[ext_resource type="PackedScene" uid="uid://xvjepeeu6efv" path="res://nodes/monsters/nosferazzu.tscn" id="7_a81id"]
+[ext_resource type="PackedScene" uid="uid://d3wr03jjge87w" path="res://nodes/monsters/pflanz.tscn" id="8_wc6il"]
+[ext_resource type="PackedScene" uid="uid://c8gkhflns1xi" path="res://nodes/monsters/becue.tscn" id="9_cmlv2"]
+[ext_resource type="PackedScene" uid="uid://ccwsql47srnwn" path="res://nodes/monsters/dragatoR.tscn" id="10_2d3nv"]
+[ext_resource type="PackedScene" uid="uid://r0xx04kkj38y" path="res://nodes/monsters/dragatoL.tscn" id="11_3b8ot"]
+[ext_resource type="PackedScene" uid="uid://c5qg7f54pq235" path="res://nodes/monsters/crawbo.tscn" id="12_vkq24"]
+[ext_resource type="Texture2D" uid="uid://b441ms2uhg8lo" path="res://sprites/logo4x.png" id="14_vv6v6"]
+[ext_resource type="PackedScene" uid="uid://cxnie57mlrcq1" path="res://nodes/scenes/transition1Shader.tscn" id="14_x3p22"]
+[ext_resource type="PackedScene" uid="uid://cuf4rfogh40h3" path="res://ui/settingsMenu.tscn" id="16_fce6m"]
+
+[node name="TitleScreen" type="Node" node_paths=PackedStringArray("musicPlayer", "soundPlayer")]
+script = ExtResource("1_3iebe")
+menuDecisionSFX = ExtResource("2_afsll")
+musicPlayer = NodePath("MusicPlayer")
+soundPlayer = NodePath("SoundPlayer")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_07b0a")
+centered = false
+
+[node name="Monsters" type="Node" parent="."]
+
+[node name="Buramba" parent="Monsters" instance=ExtResource("4_6kp53")]
+position = Vector2(112, 289)
+
+[node name="Zawaspu" parent="Monsters" instance=ExtResource("6_4f47s")]
+position = Vector2(668, 349)
+
+[node name="Nosferazzu" parent="Monsters" instance=ExtResource("7_a81id")]
+position = Vector2(886, 269)
+
+[node name="Kachukko" parent="Monsters" instance=ExtResource("5_tf5nl")]
+position = Vector2(846, 486)
+
+[node name="Pflanz" parent="Monsters" instance=ExtResource("8_wc6il")]
+position = Vector2(307, 381)
+
+[node name="Becue" parent="Monsters" instance=ExtResource("9_cmlv2")]
+position = Vector2(665, 540)
+
+[node name="Dragato" type="Node2D" parent="Monsters"]
+position = Vector2(172, 496)
+
+[node name="DragatoR" parent="Monsters/Dragato" instance=ExtResource("10_2d3nv")]
+
+[node name="DragatoL" parent="Monsters/Dragato" instance=ExtResource("11_3b8ot")]
+
+[node name="Crawbo" parent="Monsters" instance=ExtResource("12_vkq24")]
+position = Vector2(403, 618)
+
+[node name="UIAnchor" type="Node2D" parent="."]
+position = Vector2(480, 149)
+
+[node name="StoryButton" parent="UIAnchor" instance=ExtResource("4_1mxvs")]
+position = Vector2(0, 36)
+text = "STORY"
+
+[node name="ArcadeButton" parent="UIAnchor" instance=ExtResource("4_1mxvs")]
+position = Vector2(0, 114)
+text = "ARCADE"
+
+[node name="SettingsButton" parent="UIAnchor" instance=ExtResource("4_1mxvs")]
+position = Vector2(0, 192)
+text = "SETTINGS"
+
+[node name="BackButton" parent="UIAnchor" instance=ExtResource("4_1mxvs")]
+visible = false
+position = Vector2(0, 192)
+text = "BACK"
+
+[node name="LoadButton" parent="UIAnchor" instance=ExtResource("4_1mxvs")]
+visible = false
+position = Vector2(0, 114)
+text = "LOAD GAME"
+
+[node name="PlayButton" parent="UIAnchor" instance=ExtResource("4_1mxvs")]
+visible = false
+position = Vector2(0, 36)
+text = "PLAY"
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(480, 72)
+texture = ExtResource("14_vv6v6")
+
+[node name="SoundPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_b5m2u")
+volume_db = -20.0
+
+[node name="SceneTransition" parent="." instance=ExtResource("14_x3p22")]
+visible = false
+
+[node name="settingsMenu" parent="." instance=ExtResource("16_fce6m")]
+visible = false
+
+[connection signal="pressed" from="UIAnchor/StoryButton" to="." method="_on_story_button_pressed"]
+[connection signal="pressed" from="UIAnchor/ArcadeButton" to="." method="_on_arcade_button_pressed"]
+[connection signal="pressed" from="UIAnchor/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="UIAnchor/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="UIAnchor/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="UIAnchor/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="back_to_menu" from="settingsMenu" to="." method="_on_settings_menu_back_to_menu"]
+[connection signal="emit_chime" from="settingsMenu" to="." method="playDecisionChime"]

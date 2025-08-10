@@ -1,0 +1,181 @@
+[gd_scene load_steps=20 format=3 uid="uid://bcy11fxob6uhb"]
+
+[ext_resource type="Script" path="res://scripts/character/CharacterBase.gd" id="1_u7ewc"]
+[ext_resource type="Script" path="res://scripts/sprites/characterSpriteManager.gd" id="2_4m56y"]
+[ext_resource type="Resource" uid="uid://7wn54lm2txyp" path="res://nodes/skills/attack.tres" id="2_gaclb"]
+[ext_resource type="PackedScene" uid="uid://c1ucjf7lgh3ei" path="res://ui/battle_ui_panel.tscn" id="2_m1dxa"]
+[ext_resource type="Texture2D" uid="uid://o8ofp1txmlng" path="res://sprites/turnListIcons/kchkoIcon.png" id="2_ufjjd"]
+[ext_resource type="Resource" uid="uid://bugonim4quukj" path="res://nodes/skills/eye_beam.tres" id="3_vc5cl"]
+[ext_resource type="Resource" uid="uid://74t6hwq0xxh3" path="res://nodes/skills/eye_beam_doble.tres" id="4_23rxa"]
+[ext_resource type="Texture2D" uid="uid://j17ipqpju1wq" path="res://sprites/kachukko.png" id="4_ejd0s"]
+[ext_resource type="Animation" uid="uid://c5lmwc8q2do7i" path="res://sprites/animations/idle.res" id="5_5d7hc"]
+[ext_resource type="Resource" uid="uid://bsnrb1gm2c5id" path="res://scripts/character/AI/AIKachukko.tres" id="6_ltjq4"]
+[ext_resource type="Animation" uid="uid://ccg5h5qi0jc" path="res://sprites/animations/ko.res" id="7_s7sim"]
+[ext_resource type="AudioStream" uid="uid://dvlm40kkt4cwk" path="res://sounds/tm2_swing003.ogg" id="9_1dk0g"]
+[ext_resource type="PackedScene" uid="uid://b6c6ba10x5xuf" path="res://ui/damage_label.tscn" id="11_xq56b"]
+[ext_resource type="AudioStream" uid="uid://dbsdclgos3b1m" path="res://sounds/tm2_laser002.ogg" id="12_84lcw"]
+[ext_resource type="Animation" path="res://sprites/animations/hurtWSound.res" id="14_wx17m"]
+
+[sub_resource type="Animation" id="Animation_8a7ev"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ccfu3"]
+resource_name = "attack"
+length = 2.00001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [8, 9, 10]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../AudioPlayerSFX")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("9_1dk0g")
+}],
+"times": PackedFloat32Array(0.2)
+}
+tracks/1/use_blend = true
+
+[sub_resource type="Animation" id="Animation_jfc2g"]
+resource_name = "special"
+length = 2.00001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 4, 12, 13, 14, 4, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../AudioPlayerSFX")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.559809,
+"start_offset": 0.0,
+"stream": ExtResource("12_84lcw")
+}],
+"times": PackedFloat32Array(0.6)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pilia"]
+_data = {
+"RESET": SubResource("Animation_8a7ev"),
+"attack": SubResource("Animation_ccfu3"),
+"hurt": ExtResource("14_wx17m"),
+"idle": ExtResource("5_5d7hc"),
+"ko": ExtResource("7_s7sim"),
+"special": SubResource("Animation_jfc2g")
+}
+
+[node name="Kachukko" type="Node2D"]
+script = ExtResource("1_u7ewc")
+characterName = "Kchko"
+characterUniqueName = "Kachukko"
+battleUIPanelOffset = Vector2(0, -250)
+turnListIcon = ExtResource("2_ufjjd")
+skills = Array[Resource("res://scripts/character/Skill.gd")]([ExtResource("2_gaclb"), ExtResource("3_vc5cl"), ExtResource("4_23rxa")])
+baseMaxHp = 2500
+baseMaxSp = 1800
+baseAtk = 45
+baseDef = 30
+baseSpc = 45
+baseSpd = 11
+statusDef = Array[float]([0.0, 0.0, 0.9, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+AIControls = ExtResource("6_ltjq4")
+
+[node name="SpriteManager" type="Node2D" parent="."]
+script = ExtResource("2_4m56y")
+
+[node name="TargetButton" type="TextureButton" parent="SpriteManager"]
+offset_right = 40.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BattleUIPanel" parent="SpriteManager" instance=ExtResource("2_m1dxa")]
+
+[node name="CharacterSprite" type="Sprite2D" parent="SpriteManager"]
+texture_filter = 1
+position = Vector2(-128, -256)
+texture = ExtResource("4_ejd0s")
+centered = false
+hframes = 4
+vframes = 4
+frame = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpriteManager"]
+libraries = {
+"": SubResource("AnimationLibrary_pilia")
+}
+
+[node name="DamageLabel" parent="SpriteManager" instance=ExtResource("11_xq56b")]
+position = Vector2(0, -70)
+
+[node name="AudioPlayerSFX" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+
+[connection signal="mouse_entered" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_entered"]
+[connection signal="mouse_exited" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_exited"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="." method="_on_battle_ui_panel_target_button_pressed"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_pressed"]
+[connection signal="targetButtonPressed" from="SpriteManager/BattleUIPanel" to="." method="_on_battle_ui_panel_target_button_pressed"]

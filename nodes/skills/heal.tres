@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://clt5xuicskf3r"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_bwtqk"]
+
+[resource]
+script = ExtResource("1_bwtqk")
+skillName = "Heal"
+skillUniqueName = "Heal"
+skillDescription = "Removes negative status from ally"
+elements = Array[int]([])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([7, 9, 2, 3, 4, 5])
+spCost = 0
+hpCost = 0
+damage = -125
+atkRatio = 0.0
+spcRatio = 0.0
+defRatio = 0.0
+randomVariance = 0.1
+accuracy = 999
+speed = 135
+targetType = 2
+damageType = 0
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 5
+targetAllyFirst = true
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 0.5
+waitTimeAfterExecutionSeconds = 1.0

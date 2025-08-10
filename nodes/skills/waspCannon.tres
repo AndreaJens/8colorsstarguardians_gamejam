@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://dhlnmjdwlawea"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_jidey"]
+
+[resource]
+script = ExtResource("1_jidey")
+skillName = "Carpet Bombing"
+skillUniqueName = "CarpetBombing"
+skillDescription = "Attacks random targets 10 times with low Acid damage"
+elements = Array[int]([1, 3])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([6])
+spCost = 200
+hpCost = 0
+damage = 0
+atkRatio = 0.3
+spcRatio = 0.0
+defRatio = 0.5
+randomVariance = 0.1
+accuracy = 100
+speed = 0
+targetType = 3
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 4
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 10
+durationSeconds = 0.5
+waitTimeAfterExecutionSeconds = 0.0

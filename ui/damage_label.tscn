@@ -1,0 +1,156 @@
+[gd_scene load_steps=8 format=3 uid="uid://b6c6ba10x5xuf"]
+
+[ext_resource type="Script" path="res://scripts/ui/DamageLabel.gd" id="1_njwot"]
+[ext_resource type="FontFile" uid="uid://dvjg2bxdgqmkx" path="res://font/VT323-Regular.ttf" id="2_ninhl"]
+
+[sub_resource type="Animation" id="Animation_v0uwb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnchorNode:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1vb21"]
+resource_name = "damage_2"
+length = 0.80001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.183011, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -150)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wh8d8"]
+resource_name = "damage_3"
+length = 0.80001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnchorNode:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -90)]
+}
+
+[sub_resource type="Animation" id="Animation_sj7qn"]
+resource_name = "damage"
+length = 0.80001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnchorNode:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -90)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rtah7"]
+_data = {
+"RESET": SubResource("Animation_v0uwb"),
+"damage": SubResource("Animation_sj7qn"),
+"damage_2": SubResource("Animation_1vb21"),
+"damage_3": SubResource("Animation_wh8d8")
+}
+
+[node name="DamageLabel" type="Node2D"]
+script = ExtResource("1_njwot")
+
+[node name="AnchorNode" type="Node2D" parent="."]
+
+[node name="Label" type="RichTextLabel" parent="AnchorNode"]
+texture_filter = 1
+offset_left = -96.0
+offset_top = -20.0
+offset_right = 96.0
+offset_bottom = 47.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("2_ninhl")
+theme_override_fonts/bold_font = ExtResource("2_ninhl")
+theme_override_fonts/italics_font = ExtResource("2_ninhl")
+theme_override_fonts/bold_italics_font = ExtResource("2_ninhl")
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/bold_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_font_sizes/bold_italics_font_size = 40
+bbcode_enabled = true
+text = "[center]DAMAGE[/center]"
+scroll_active = false
+
+[node name="LabelAnimator" type="AnimationPlayer" parent="AnchorNode"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_rtah7")
+}
+
+[connection signal="animation_finished" from="AnchorNode/LabelAnimator" to="." method="_on_label_animator_animation_finished"]

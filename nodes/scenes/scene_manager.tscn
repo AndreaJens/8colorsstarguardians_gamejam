@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://h3spaje75b56"]
+
+[ext_resource type="Script" path="res://scripts/scenes/SceneManager.gd" id="1_mtror"]
+
+[node name="SceneManager" type="Node"]
+script = ExtResource("1_mtror")

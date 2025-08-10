@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=3 format=3 uid="uid://f7wl3fa7ji0k"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_y81tb"]
+[ext_resource type="Resource" uid="uid://b2ohenbhf1u7" path="res://nodes/status/shellcrush.tres" id="2_2xcmv"]
+
+[resource]
+script = ExtResource("1_y81tb")
+skillName = "Shell Shock"
+skillUniqueName = "ShellShock"
+skillDescription = "Targets user. ATK+++, DEF-, SPD-"
+elements = Array[int]([0])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([ExtResource("2_2xcmv")])
+removesStatusEffects = Array[int]([])
+spCost = 300
+hpCost = 0
+damage = 0
+atkRatio = 0.0
+spcRatio = 0.0
+defRatio = 0.0
+randomVariance = 0.0
+accuracy = 999
+speed = 0
+targetType = 1
+damageType = 0
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 5
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 0.2
+waitTimeAfterExecutionSeconds = 1.0

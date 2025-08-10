@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://bgx85drr34yc2"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_nv5hc"]
+
+[resource]
+script = ExtResource("1_nv5hc")
+skillName = "Drain Nightmare"
+skillUniqueName = "VampireDrain"
+skillDescription = "Drains targets' HP"
+elements = Array[int]([1, 8])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 0
+hpCost = 150
+damage = 20
+atkRatio = 0.0
+spcRatio = 1.0
+defRatio = 0.5
+randomVariance = 0.1
+accuracy = 150
+speed = 0
+targetType = 4
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 4
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 2.0
+repetitionTimes = 1
+durationSeconds = 0.7
+waitTimeAfterExecutionSeconds = 1.0

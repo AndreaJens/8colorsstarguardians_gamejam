@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://b162tq7e6euln"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_27xoe"]
+
+[resource]
+script = ExtResource("1_27xoe")
+skillName = "Emerald Savior"
+skillUniqueName = "Emerald Moon Savior"
+skillDescription = "Barion's wide range Energy attack."
+elements = Array[int]([9])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 95
+hpCost = 0
+damage = 10
+atkRatio = 1.0
+spcRatio = 0.0
+defRatio = 0.5
+randomVariance = 0.2
+accuracy = 100
+speed = 0
+targetType = 4
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 4
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 0.5
+waitTimeAfterExecutionSeconds = 1.0

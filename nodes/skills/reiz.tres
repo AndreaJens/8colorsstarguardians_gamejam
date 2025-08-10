@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://cv3p5xla7g1ae"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_jr8bt"]
+
+[resource]
+script = ExtResource("1_jr8bt")
+skillName = "Energize"
+skillUniqueName = "EnergizeParty"
+skillDescription = "Helps one KOed ally to recover"
+elements = Array[int]([])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([1])
+spCost = 40
+hpCost = 0
+damage = -130
+atkRatio = 0.0
+spcRatio = 0.0
+defRatio = 0.0
+randomVariance = 0.15
+accuracy = 999
+speed = 50
+targetType = 2
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 5
+targetAllyFirst = true
+targetDeadBattlers = true
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 0.3
+waitTimeAfterExecutionSeconds = 1.0

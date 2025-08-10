@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=3 format=3 uid="uid://8onqci4s2kc0"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_2j7ym"]
+[ext_resource type="Resource" uid="uid://blbtutrh6apmh" path="res://nodes/status/weaken.tres" id="2_pkork"]
+
+[resource]
+script = ExtResource("1_2j7ym")
+skillName = "Emerald Wave"
+skillUniqueName = "Emerald Moon Wave"
+skillDescription = "Hits all targets, halves their ATK and SPC"
+elements = Array[int]([9])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([ExtResource("2_pkork")])
+removesStatusEffects = Array[int]([8])
+spCost = 95
+hpCost = 0
+damage = 0
+atkRatio = 0.4
+spcRatio = 0.0
+defRatio = 0.5
+randomVariance = 0.1
+accuracy = 155
+speed = 55
+targetType = 4
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 6
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 1.3
+waitTimeAfterExecutionSeconds = 1.0

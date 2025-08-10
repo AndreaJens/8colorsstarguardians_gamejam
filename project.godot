@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="8colorsSentaiProject"
+run/main_scene="res://nodes/scenes/intro_scene.tscn"
+config/features=PackedStringArray("4.0", "GL Compatibility")
+config/icon="res://sentai_ico.png"
+config/windows_native_icon="res://sentai_2.ico"
+
+[autoload]
+
+SceneManager="*res://scripts/scenes/SceneManager.gd"
+GlobalValues="*res://scripts/globalValues.gd"
+
+[debug]
+
+settings/stdout/verbose_stdout=true
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+mouse_cursor/custom_image="res://ui/mouseCursor.png"
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.270588, 0.270588, 0.270588, 1)
+textures/canvas_textures/default_texture_filter=0

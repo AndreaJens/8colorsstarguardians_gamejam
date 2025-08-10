@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://dxh4xptdnyji8"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_t51dh"]
+
+[resource]
+script = ExtResource("1_t51dh")
+skillName = "Searing Crush"
+skillUniqueName = "SearingCrush"
+skillDescription = "Damage proportional to target DEF"
+elements = Array[int]([1])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 35
+hpCost = 0
+damage = 150
+atkRatio = 1.0
+spcRatio = 0.0
+defRatio = -4.0
+randomVariance = 0.1
+accuracy = 100
+speed = 0
+targetType = 2
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 6
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 1.5
+waitTimeAfterExecutionSeconds = 1.0

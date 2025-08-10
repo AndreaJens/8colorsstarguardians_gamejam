@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://b2gg0va2442aa"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_wenml"]
+
+[resource]
+script = ExtResource("1_wenml")
+skillName = "Storm Breath"
+skillUniqueName = "StormBreath"
+skillDescription = "Electric damage to all enemies"
+elements = Array[int]([6])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 155
+hpCost = 0
+damage = 12
+atkRatio = 0.0
+spcRatio = 0.5
+defRatio = 0.5
+randomVariance = 0.1
+accuracy = 100
+speed = 0
+targetType = 4
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 6
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 1.0
+waitTimeAfterExecutionSeconds = 1.0

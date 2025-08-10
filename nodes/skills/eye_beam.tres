@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://bugonim4quukj"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_ta52p"]
+
+[resource]
+script = ExtResource("1_ta52p")
+skillName = "Evil Eye"
+skillUniqueName = "Evil Eye"
+skillDescription = "An optic laser that hits all enemies"
+elements = Array[int]([9])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 400
+hpCost = 0
+damage = 25
+atkRatio = 0.5
+spcRatio = 0.0
+defRatio = 0.5
+randomVariance = 0.1
+accuracy = 100
+speed = 0
+targetType = 4
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 5
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 1.0
+waitTimeAfterExecutionSeconds = 1.0

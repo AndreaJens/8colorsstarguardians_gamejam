@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://b0uwkavg1054g"]
+
+[ext_resource type="Script" path="res://scripts/character/AI/AIBuramba.gd" id="1_7kwbi"]
+
+[resource]
+script = ExtResource("1_7kwbi")

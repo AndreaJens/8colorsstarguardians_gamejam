@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://cthay4dtdk2by"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_aco53"]
+
+[resource]
+script = ExtResource("1_aco53")
+skillName = "Vampire Touch"
+skillUniqueName = "VampireTouch"
+skillDescription = "Drains target HP"
+elements = Array[int]([1, 8])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 0
+hpCost = 0
+damage = 2
+atkRatio = 0.0
+spcRatio = 1.4
+defRatio = 0.5
+randomVariance = 0.1
+accuracy = 100
+speed = 0
+targetType = 2
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 4
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 1.0
+repetitionTimes = 1
+durationSeconds = 0.7
+waitTimeAfterExecutionSeconds = 1.0

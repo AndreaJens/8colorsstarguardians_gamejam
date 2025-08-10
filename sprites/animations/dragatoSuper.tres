@@ -1,0 +1,54 @@
+[gd_resource type="Animation" load_steps=2 format=3 uid="uid://c2p24foe5emyj"]
+
+[ext_resource type="AudioStream" uid="uid://c77yvkbkifk3t" path="res://sounds/tm2_slash003.ogg" id="1_7ixy6"]
+
+[resource]
+resource_name = "special"
+length = 2.00001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.4, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 4, 12, 13, 12, 13, 12, 13, 8, 4, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../AudioPlayerSFX")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 1.12949,
+"start_offset": 0.0,
+"stream": ExtResource("1_7ixy6")
+}, {
+"end_offset": 1.07297,
+"start_offset": 0.0,
+"stream": ExtResource("1_7ixy6")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("1_7ixy6")
+}],
+"times": PackedFloat32Array(0.6, 0.8, 1)
+}
+tracks/2/use_blend = true

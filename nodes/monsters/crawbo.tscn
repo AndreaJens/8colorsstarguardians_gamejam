@@ -1,0 +1,278 @@
+[gd_scene load_steps=24 format=3 uid="uid://c5qg7f54pq235"]
+
+[ext_resource type="Script" path="res://scripts/character/CharacterBase.gd" id="1_begad"]
+[ext_resource type="Texture2D" uid="uid://ix1ciip7nmr6" path="res://sprites/turnListIcons/crawboIcon.png" id="2_usesn"]
+[ext_resource type="Resource" uid="uid://dw446pxjhvyvo" path="res://nodes/skills/multiClaw.tres" id="3_wxlug"]
+[ext_resource type="Resource" uid="uid://dkex4w2ywu7r3" path="res://nodes/skills/cure.tres" id="4_txdch"]
+[ext_resource type="Resource" uid="uid://f7wl3fa7ji0k" path="res://nodes/skills/shellcrush.tres" id="5_rwmfn"]
+[ext_resource type="Script" path="res://scripts/sprites/characterSpriteManager.gd" id="6_30gvl"]
+[ext_resource type="Resource" uid="uid://crjk3lp87ctgj" path="res://nodes/skills/shell_cannon.tres" id="6_33wqg"]
+[ext_resource type="Resource" uid="uid://bcd61paebp7ax" path="res://nodes/skills/sharpen.tres" id="7_m4hx6"]
+[ext_resource type="PackedScene" uid="uid://c1ucjf7lgh3ei" path="res://ui/battle_ui_panel.tscn" id="7_uyxvb"]
+[ext_resource type="Resource" uid="uid://l6r5hh4at18k" path="res://scripts/character/AI/AICrawbo.tres" id="8_b3b1j"]
+[ext_resource type="Texture2D" uid="uid://bk6dglfb0a8fv" path="res://sprites/crawbo.png" id="8_uvy8b"]
+[ext_resource type="AudioStream" uid="uid://r858n875l5wr" path="res://sounds/tm2_bom000.ogg" id="9_1otkt"]
+[ext_resource type="Animation" path="res://sprites/animations/hurtWSound.res" id="10_gpn11"]
+[ext_resource type="Animation" uid="uid://ccg5h5qi0jc" path="res://sprites/animations/ko.res" id="11_ngmm6"]
+[ext_resource type="AudioStream" uid="uid://dbsdclgos3b1m" path="res://sounds/tm2_laser002.ogg" id="12_l5yew"]
+[ext_resource type="AudioStream" uid="uid://bx5s68pc7waye" path="res://sounds/tm2_sonic003.ogg" id="12_reb8x"]
+[ext_resource type="PackedScene" uid="uid://b6c6ba10x5xuf" path="res://ui/damage_label.tscn" id="13_nmw34"]
+
+[sub_resource type="Animation" id="Animation_8a7ev"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ccfu3"]
+resource_name = "attack"
+length = 1.20001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 0.5, 0.6, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [11, 8, 9, 11, 10, 11, 1]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../AudioPlayerSFX")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("9_1otkt")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("9_1otkt")
+}],
+"times": PackedFloat32Array(0.3, 0.5)
+}
+tracks/1/use_blend = true
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CharacterSprite:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8b4vn"]
+resource_name = "idle_2"
+length = 0.40001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jfc2g"]
+resource_name = "special"
+length = 1.80001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 12, 13, 12, 13, 12, 13, 12, 13, 12, 13]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../AudioPlayerSFX")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.559809,
+"start_offset": 0.0,
+"stream": ExtResource("12_l5yew")
+}],
+"times": PackedFloat32Array(0.3)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="Animation" id="Animation_o37vr"]
+resource_name = "super"
+length = 2.50001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.4, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 12, 13, 12, 13, 12, 13, 12, 13, 12, 13, 11, 14, 8, 14, 8, 14, 8, 13]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../AudioPlayerSFX")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 1.43351,
+"start_offset": 0.0,
+"stream": ExtResource("12_reb8x")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("12_l5yew")
+}],
+"times": PackedFloat32Array(0.1, 1.4)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pilia"]
+_data = {
+"RESET": SubResource("Animation_8a7ev"),
+"attack": SubResource("Animation_ccfu3"),
+"hurt": ExtResource("10_gpn11"),
+"idle": SubResource("Animation_8b4vn"),
+"ko": ExtResource("11_ngmm6"),
+"special": SubResource("Animation_jfc2g"),
+"super": SubResource("Animation_o37vr")
+}
+
+[node name="Crawbo" type="Node2D"]
+script = ExtResource("1_begad")
+characterName = "Crawbo"
+characterUniqueName = "Crawbo"
+battleUIPanelOffset = Vector2(0, -250)
+turnListIcon = ExtResource("2_usesn")
+skills = Array[Resource("res://scripts/character/Skill.gd")]([ExtResource("3_wxlug"), ExtResource("4_txdch"), ExtResource("5_rwmfn"), ExtResource("6_33wqg"), ExtResource("7_m4hx6")])
+baseMaxHp = 4296
+baseMaxSp = 1050
+baseAtk = 50
+baseDef = 45
+baseSpc = 65
+baseSpd = 13
+baseEva = -10
+elemDef = Array[float]([1.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5])
+statusDef = Array[float]([0.0, 1.1, 0.9, 0.9, 0.9, 0.9, 0.0, 0.0, 0.0, 0.0])
+AIControls = ExtResource("8_b3b1j")
+
+[node name="SpriteManager" type="Node2D" parent="."]
+script = ExtResource("6_30gvl")
+
+[node name="TargetButton" type="TextureButton" parent="SpriteManager"]
+offset_right = 40.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BattleUIPanel" parent="SpriteManager" instance=ExtResource("7_uyxvb")]
+
+[node name="CharacterSprite" type="Sprite2D" parent="SpriteManager"]
+texture_filter = 1
+position = Vector2(-128, -256)
+texture = ExtResource("8_uvy8b")
+centered = false
+hframes = 4
+vframes = 4
+frame = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpriteManager"]
+libraries = {
+"": SubResource("AnimationLibrary_pilia")
+}
+
+[node name="DamageLabel" parent="SpriteManager" instance=ExtResource("13_nmw34")]
+position = Vector2(0, -82)
+
+[node name="AudioPlayerSFX" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+
+[connection signal="mouse_entered" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_entered"]
+[connection signal="mouse_exited" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_exited"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="." method="_on_battle_ui_panel_target_button_pressed"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_pressed"]
+[connection signal="targetButtonPressed" from="SpriteManager/BattleUIPanel" to="." method="_on_battle_ui_panel_target_button_pressed"]

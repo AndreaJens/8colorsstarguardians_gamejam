@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://cedt7jjsavl4f"]
+
+[ext_resource type="Script" path="res://scripts/character/AI/AIBarion.gd" id="1_fh5pr"]
+
+[resource]
+script = ExtResource("1_fh5pr")

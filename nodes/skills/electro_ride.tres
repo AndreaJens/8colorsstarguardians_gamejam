@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://cneaafdtrwq0k"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_h2j1o"]
+
+[resource]
+script = ExtResource("1_h2j1o")
+skillName = "Electro Ride"
+skillUniqueName = "Electro Ride"
+skillDescription = "One target, Electric damage. Next turn comes sooner"
+elements = Array[int]([1, 6])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 45
+hpCost = 0
+damage = 10
+atkRatio = 1.0
+spcRatio = 0.0
+defRatio = 0.5
+randomVariance = 0.1
+accuracy = 100
+speed = 320
+targetType = 2
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 6
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 1.5
+waitTimeAfterExecutionSeconds = 1.0

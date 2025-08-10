@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="StatusEffect" load_steps=2 format=3 uid="uid://d1x348uiwtx6n"]
+
+[ext_resource type="Script" path="res://scripts/character/Status.gd" id="1_rgp2r"]
+
+[resource]
+script = ExtResource("1_rgp2r")
+effectName = "Ghost"
+shortName = "GHS"
+uniqueName = "Ghost"
+type = 6
+turnCount = -1
+restriction = 0
+atkModifier = 1.0
+defModifier = 1.0
+spcModifier = 1.0
+spdModifier = 1.0
+accModifier = 1.0
+evaModifier = 1.0
+hpDamagePerTick = 0
+hpDamagePerTickPercent = 0
+spDamagePerTick = 0
+spDamagePerTickPercent = 0
+negativeStatus = false
+removeAfterBattle = false
+elementDefModifier = {
+0: 1.0,
+1: 0.0,
+2: 0.0,
+3: 0.0,
+4: 0.0,
+5: 0.0,
+6: 0.0,
+7: 1.0,
+8: 0.0,
+9: 0.25
+}
+statusDefModifier = {
+0: 0.0,
+1: 1.0,
+2: 1.0,
+3: 1.0,
+4: 1.0,
+5: 1.0,
+6: 0.0,
+7: 3.0,
+8: 1,
+9: 1.0
+}

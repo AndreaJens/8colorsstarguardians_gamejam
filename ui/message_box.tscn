@@ -1,0 +1,85 @@
+[gd_scene load_steps=7 format=3 uid="uid://dn8sbslg4air2"]
+
+[ext_resource type="StyleBox" uid="uid://v8l0r8ydcb2u" path="res://ui/styles/panelStyle.tres" id="1_gi63w"]
+[ext_resource type="Script" path="res://scripts/ui/message_box.gd" id="1_p3bbp"]
+[ext_resource type="Texture2D" uid="uid://dlqwn0jegikgw" path="res://sprites/portraits/placeholder.png" id="2_7aml0"]
+[ext_resource type="AudioStream" uid="uid://bgtbwasxs3avb" path="res://sounds/Cursor.ogg" id="2_mi6bw"]
+[ext_resource type="AudioStream" uid="uid://ceq00su2y2csp" path="res://sounds/Decision.ogg" id="3_2d8pk"]
+[ext_resource type="FontFile" uid="uid://dvjg2bxdgqmkx" path="res://font/VT323-Regular.ttf" id="3_i3oe6"]
+
+[node name="MessageBox" type="Node2D" node_paths=PackedStringArray("nameField", "textField", "textAdvanceButton", "fullScreenClickButton", "portraitSprite", "audioPlayer")]
+script = ExtResource("1_p3bbp")
+nameField = NodePath("BoxContainer/Name")
+textField = NodePath("BoxContainer/Text")
+textAdvanceButton = NodePath("BoxContainer/TextAdvanceButton")
+fullScreenClickButton = NodePath("BoxContainer/FullScreenAdvanceButton")
+portraitSprite = NodePath("BoxContainer/Sprite2D")
+audioPlayer = NodePath("AudioPlayer")
+letterByLetterSound = ExtResource("2_mi6bw")
+clickSound = ExtResource("3_2d8pk")
+
+[node name="BoxContainer" type="Panel" parent="."]
+offset_right = 640.0
+offset_bottom = 138.0
+theme_override_styles/panel = ExtResource("1_gi63w")
+
+[node name="Sprite2D" type="Sprite2D" parent="BoxContainer"]
+position = Vector2(1, 5)
+texture = ExtResource("2_7aml0")
+centered = false
+
+[node name="FullScreenAdvanceButton" type="TextureButton" parent="BoxContainer"]
+layout_mode = 0
+offset_right = 963.0
+offset_bottom = 544.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TextAdvanceButton" type="TextureButton" parent="BoxContainer"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 132.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Name" type="RichTextLabel" parent="BoxContainer"]
+layout_mode = 0
+offset_left = 138.0
+offset_right = 612.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_i3oe6")
+theme_override_fonts/bold_font = ExtResource("3_i3oe6")
+theme_override_fonts/italics_font = ExtResource("3_i3oe6")
+theme_override_fonts/bold_italics_font = ExtResource("3_i3oe6")
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/italics_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+bbcode_enabled = true
+text = "[Placeholder]:"
+scroll_active = false
+
+[node name="Text" type="RichTextLabel" parent="BoxContainer"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 35.0
+offset_right = 635.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_i3oe6")
+theme_override_fonts/bold_font = ExtResource("3_i3oe6")
+theme_override_fonts/italics_font = ExtResource("3_i3oe6")
+theme_override_fonts/bold_italics_font = ExtResource("3_i3oe6")
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+bbcode_enabled = true
+text = "Example text"
+scroll_active = false
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="pressed" from="BoxContainer/FullScreenAdvanceButton" to="." method="_on_text_advance_button_pressed"]
+[connection signal="pressed" from="BoxContainer/TextAdvanceButton" to="." method="_on_text_advance_button_pressed"]

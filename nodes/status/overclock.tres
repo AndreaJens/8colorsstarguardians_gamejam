@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="StatusEffect" load_steps=2 format=3 uid="uid://blonckip475vb"]
+
+[ext_resource type="Script" path="res://scripts/character/Status.gd" id="1_xwxih"]
+
+[resource]
+script = ExtResource("1_xwxih")
+effectName = "Overclock"
+shortName = "SPD+"
+uniqueName = "Haste"
+type = 0
+turnCount = -1
+restriction = 0
+atkModifier = 1.0
+defModifier = 1.0
+spcModifier = 1.0
+spdModifier = 1.25
+accModifier = 1.0
+evaModifier = 0.0
+hpDamagePerTick = 0
+hpDamagePerTickPercent = 0
+spDamagePerTick = 0
+spDamagePerTickPercent = 0
+negativeStatus = false
+removeAfterBattle = true
+elementDefModifier = {
+0: 1.0,
+1: 1.0,
+2: 1.0,
+3: 1.0,
+4: 1.0,
+5: 1.0,
+6: 1.0,
+7: 1.0,
+8: 1.0,
+9: 1.0
+}
+statusDefModifier = {
+0: 0.0,
+1: 0.0,
+2: 0.0,
+3: 0.0,
+4: 0.0,
+5: 0.0,
+6: 0.0,
+7: 0.0,
+8: 0.0,
+9: 0.0
+}

@@ -1,0 +1,565 @@
+[gd_scene load_steps=44 format=3 uid="uid://b8gq3eyfrktit"]
+
+[ext_resource type="Script" path="res://scripts/scenes/enemy_selection_scene_base.gd" id="1_funut"]
+[ext_resource type="Resource" uid="uid://darev8i8an7vd" path="res://scripts/ui/messageListFull.tres" id="2_01dr1"]
+[ext_resource type="AudioStream" uid="uid://d1ls210e77up4" path="res://sounds/tm2_sonic005.ogg" id="3_whaq7"]
+[ext_resource type="AudioStream" uid="uid://bgtbwasxs3avb" path="res://sounds/Cursor.ogg" id="4_gwyly"]
+[ext_resource type="AudioStream" uid="uid://ceq00su2y2csp" path="res://sounds/Decision.ogg" id="5_guo3x"]
+[ext_resource type="AudioStream" uid="uid://dk5373h4mbvih" path="res://music/menu.ogg" id="6_5kspp"]
+[ext_resource type="AudioStream" uid="uid://dxjv0a0n1mmtl" path="res://sounds/tm2_mind000.ogg" id="6_c251r"]
+[ext_resource type="AudioStream" uid="uid://b22kn4l33y0xu" path="res://sounds/tm2_mind001.ogg" id="6_t8auq"]
+[ext_resource type="StyleBox" uid="uid://c3q7evskt4dmd" path="res://ui/styles/panelStyleBattleUI.tres" id="7_4ff8y"]
+[ext_resource type="AudioStream" uid="uid://dee4lisdi4j46" path="res://music/GOGO.mp3" id="7_yfea5"]
+[ext_resource type="Texture2D" uid="uid://djrkm1lo1kx2w" path="res://ui/buttonBase.png" id="8_4ev1o"]
+[ext_resource type="AudioStream" uid="uid://b6h56rvaqwovt" path="res://music/Dies_Irae.ogg" id="8_hc48r"]
+[ext_resource type="Texture2D" uid="uid://cunbiu5feqemp" path="res://ui/buttonBasePress.png" id="9_ydc51"]
+[ext_resource type="Script" path="res://scripts/ui/BossButton.gd" id="10_1yn4q"]
+[ext_resource type="AudioStream" uid="uid://cjs5y7flrmm4m" path="res://music/GOGO3.mp3" id="10_rvvyy"]
+[ext_resource type="Texture2D" uid="uid://bu5minp0egij" path="res://ui/bossButtons/kachukkoButton.png" id="11_4prdk"]
+[ext_resource type="Texture2D" uid="uid://jffl1o0b75sq" path="res://ui/bossButtons/bossDefeated.png" id="12_lji7a"]
+[ext_resource type="Texture2D" uid="uid://t7hgo3vn45ei" path="res://ui/bossButtons/burambaButton.png" id="13_f6ava"]
+[ext_resource type="Texture2D" uid="uid://i3dq556ash7r" path="res://ui/bossButtons/zawasButton.png" id="14_ppt8p"]
+[ext_resource type="Texture2D" uid="uid://dup51hgq0ppy" path="res://ui/bossButtons/nosferazzuButton.png" id="15_vke3s"]
+[ext_resource type="Texture2D" uid="uid://cb2tnas8mhnid" path="res://ui/bossButtons/pflanzButton.png" id="16_rsay6"]
+[ext_resource type="Texture2D" uid="uid://d1mt01kbdxscc" path="res://ui/bossButtons/becueButton.png" id="17_3tsxh"]
+[ext_resource type="Texture2D" uid="uid://u1rcxtctjh4s" path="res://ui/bossButtons/dragatoButton.png" id="18_bfo0i"]
+[ext_resource type="FontFile" uid="uid://dvjg2bxdgqmkx" path="res://font/VT323-Regular.ttf" id="20_k81hq"]
+[ext_resource type="Script" path="res://scripts/character/Party.gd" id="21_3node"]
+[ext_resource type="Texture2D" uid="uid://cxw50r0myglv0" path="res://ui/buttonBaseMagenta.png" id="21_j85pc"]
+[ext_resource type="Texture2D" uid="uid://bjurhxdavwec3" path="res://ui/bossButtons/crawboButton.png" id="21_xq20c"]
+[ext_resource type="Texture2D" uid="uid://do1mwp0ujr2qr" path="res://ui/buttonBaseRed.png" id="22_0rrya"]
+[ext_resource type="StyleBox" uid="uid://v8l0r8ydcb2u" path="res://ui/styles/panelStyle.tres" id="22_6fjtd"]
+[ext_resource type="Texture2D" uid="uid://njlgyr88unac" path="res://ui/bossButtons/barionButton.png" id="23_a2gh6"]
+[ext_resource type="PackedScene" uid="uid://dn8sbslg4air2" path="res://ui/message_box.tscn" id="23_k6pw4"]
+[ext_resource type="Texture2D" uid="uid://bk2s3g5qhadb1" path="res://ui/baseBackArrow.png" id="24_hfcqa"]
+[ext_resource type="Texture2D" uid="uid://c7je62x7hxog0" path="res://ui/selectedBackArrow.png" id="25_a3r3j"]
+[ext_resource type="Texture2D" uid="uid://doh6ts4d46uga" path="res://ui/hoveredBackArrow.png" id="26_43iak"]
+[ext_resource type="Texture2D" uid="uid://ld58q8pofnvg" path="res://ui/baseSettingsCog.png" id="27_daiio"]
+[ext_resource type="PackedScene" uid="uid://cxnie57mlrcq1" path="res://nodes/scenes/transition1Shader.tscn" id="27_vgg7n"]
+[ext_resource type="Texture2D" uid="uid://o4fp5lxm855i" path="res://ui/selectedSettingsCog.png" id="28_2nns1"]
+[ext_resource type="Texture2D" uid="uid://ddg18ib7passr" path="res://ui/hoveredSettingsCog.png" id="29_g66lq"]
+[ext_resource type="Material" uid="uid://b0talsew7n8rw" path="res://nodes/shaders/transitionShader1.tres" id="36_k3q1j"]
+[ext_resource type="Material" uid="uid://bbddf2xwquqna" path="res://nodes/shaders/transitionShader2.tres" id="37_0alk2"]
+[ext_resource type="Material" uid="uid://4pqmngp0ojs" path="res://nodes/shaders/transitionShader3.tres" id="37_vkgpl"]
+[ext_resource type="PackedScene" uid="uid://bo738t368u5hw" path="res://ui/skill_menu.tscn" id="37_vuure"]
+[ext_resource type="PackedScene" uid="uid://kdblmooq36fm" path="res://nodes/scenes/credits_scene.tscn" id="37_ywaam"]
+
+[node name="EnemySelectionSceneBase" type="Node2D" node_paths=PackedStringArray("playerParty", "reserveParty", "buttonLabel", "swapLabel1", "swapLabel2", "swapLabelSign", "skillMenu", "editPartyButton", "backToMenuButton", "turnCountdownLabel", "messageBox", "bossIconTransition", "gameOverElements", "musicPlayer", "soundPlayer")]
+script = ExtResource("1_funut")
+centeredBossScreen = false
+baseOffsetX = 96
+playerParty = NodePath("Party/PlayerParty")
+reserveParty = NodePath("PartySwitch/ReserveParty")
+playerPartyPosition = Vector2(732, 336)
+reservePartyPosition = Vector2(732, 120)
+buttonLabel = NodePath("Party/PartyButtonContainer/Label")
+swapLabel1 = NodePath("Party/PartyButtonContainer/SwapLabel1")
+swapLabel2 = NodePath("Party/PartyButtonContainer/SwapLabel2")
+swapLabelSign = NodePath("Party/PartyButtonContainer/SwapLabelCenter")
+skillMenu = NodePath("SkillMenu")
+skillMenuPosition = Vector2(319, 118)
+editPartyButton = NodePath("Party/PartyButtonContainer/PartyChangeButton")
+backToMenuButton = NodePath("BackToMenuButton/BackToMenuButton")
+turnCountdownLabel = NodePath("BossSelector/TurnCountdown")
+messageBox = NodePath("MessageBox")
+messageList = ExtResource("2_01dr1")
+bossIconTransition = NodePath("BossSelector/BossContainer9/SceneTransitionSmallBoss")
+gameOverElements = NodePath("GameOverContent")
+editPartyText = "Edit Team"
+musicPlayer = NodePath("MusicPlayer")
+soundPlayer = NodePath("SFXPlayer")
+newSkillChime = ExtResource("3_whaq7")
+selectionChime = ExtResource("4_gwyly")
+confirmChime = ExtResource("5_guo3x")
+victoryChime = ExtResource("6_c251r")
+defeatChime = ExtResource("6_t8auq")
+backgroundMusic = ExtResource("6_5kspp")
+battleMusic = ExtResource("7_yfea5")
+battleMusicFinal = ExtResource("10_rvvyy")
+bossThemeMusic = ExtResource("8_hc48r")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0, 0, 0, 1)
+
+[node name="BossSelector" type="Node2D" parent="."]
+
+[node name="BossContainer1" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer1"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer1"]
+texture = ExtResource("11_4prdk")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer1"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer2" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer2"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer2"]
+texture = ExtResource("13_f6ava")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer2"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer3" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer3"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer3"]
+texture = ExtResource("14_ppt8p")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer3"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer4" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer4"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer4"]
+texture = ExtResource("15_vke3s")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer4"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer5" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer5"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer5"]
+texture = ExtResource("16_rsay6")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer5"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer6" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer6"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer6"]
+texture = ExtResource("17_3tsxh")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer6"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer7" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer7"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer7"]
+texture = ExtResource("18_bfo0i")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer7"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer8" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer8"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer8"]
+texture = ExtResource("21_xq20c")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer8"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="BossContainer9" type="PanelContainer" parent="BossSelector"]
+offset_right = 132.0
+offset_bottom = 132.0
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="BossButton" type="TextureButton" parent="BossSelector/BossContainer9"]
+layout_mode = 2
+disabled = true
+texture_pressed = ExtResource("21_j85pc")
+texture_hover = ExtResource("22_0rrya")
+stretch_mode = 0
+script = ExtResource("10_1yn4q")
+
+[node name="BossIcon" type="Sprite2D" parent="BossSelector/BossContainer9"]
+texture = ExtResource("23_a2gh6")
+centered = false
+offset = Vector2(2, 2)
+region_rect = Rect2(0, 0, 250, 257)
+
+[node name="BossIconDefeated" type="Sprite2D" parent="BossSelector/BossContainer9"]
+visible = false
+texture = ExtResource("12_lji7a")
+centered = false
+offset = Vector2(2, 2)
+
+[node name="SceneTransitionSmallBoss" parent="BossSelector/BossContainer9" instance=ExtResource("27_vgg7n")]
+size = Vector2(132, 132)
+shaderMaterial = ExtResource("37_vkgpl")
+
+[node name="TurnCountdown" type="RichTextLabel" parent="BossSelector"]
+clip_contents = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 256.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("20_k81hq")
+theme_override_fonts/bold_font = ExtResource("20_k81hq")
+theme_override_fonts/italics_font = ExtResource("20_k81hq")
+theme_override_fonts/bold_italics_font = ExtResource("20_k81hq")
+theme_override_font_sizes/normal_font_size = 96
+theme_override_font_sizes/bold_font_size = 96
+theme_override_font_sizes/italics_font_size = 96
+theme_override_font_sizes/bold_italics_font_size = 96
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Party" type="Node2D" parent="."]
+
+[node name="PlayerParty" type="Node2D" parent="Party"]
+script = ExtResource("21_3node")
+screenPosition = Vector2(0, 0)
+viewportSize = Vector2(222, 540)
+
+[node name="PartyButtonContainer" type="PanelContainer" parent="Party"]
+offset_right = 330.0
+offset_bottom = 64.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="PartyChangeButton" type="TextureButton" parent="Party/PartyButtonContainer"]
+layout_mode = 2
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Party/PartyButtonContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 45
+text = "Edit Party"
+horizontal_alignment = 1
+
+[node name="SwapLabel1" type="Label" parent="Party/PartyButtonContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 45
+
+[node name="SwapLabelCenter" type="Label" parent="Party/PartyButtonContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 45
+text = "<=>"
+horizontal_alignment = 1
+
+[node name="SwapLabel2" type="Label" parent="Party/PartyButtonContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 45
+horizontal_alignment = 2
+
+[node name="NewSkillContainer" type="PanelContainer" parent="Party"]
+offset_left = 621.0
+offset_top = 1.0
+offset_right = 945.0
+offset_bottom = 61.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("22_6fjtd")
+
+[node name="textLabel" type="Label" parent="Party/NewSkillContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 28
+text = "Skill Gained!"
+horizontal_alignment = 1
+
+[node name="PartySwitch" type="Node2D" parent="."]
+
+[node name="ReserveParty" type="Node2D" parent="PartySwitch"]
+script = ExtResource("21_3node")
+screenPosition = Vector2(0, 0)
+viewportSize = Vector2(222, 540)
+
+[node name="DebugButtons" type="Node2D" parent="."]
+visible = false
+
+[node name="SaveButton" type="Button" parent="DebugButtons"]
+offset_left = 766.0
+offset_top = 3.0
+offset_right = 953.0
+offset_bottom = 75.0
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = ExtResource("22_6fjtd")
+theme_override_styles/hover = ExtResource("22_6fjtd")
+theme_override_styles/pressed = ExtResource("22_6fjtd")
+text = "SAVE"
+
+[node name="LoadButton" type="Button" parent="DebugButtons"]
+offset_left = 766.0
+offset_top = 78.0
+offset_right = 953.0
+offset_bottom = 150.0
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = ExtResource("22_6fjtd")
+theme_override_styles/hover = ExtResource("22_6fjtd")
+theme_override_styles/pressed = ExtResource("22_6fjtd")
+text = "LOAD"
+
+[node name="MessageBox" parent="." instance=ExtResource("23_k6pw4")]
+visible = false
+letterByLetter = true
+charactersPerSecond = 25
+useFullScreenClickButton = true
+playLetterByLetterSound = true
+
+[node name="BackToMenuButton" type="Node2D" parent="."]
+position = Vector2(42, 64)
+
+[node name="BackToMenuButton" type="TextureButton" parent="BackToMenuButton"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("24_hfcqa")
+texture_pressed = ExtResource("25_a3r3j")
+texture_hover = ExtResource("26_43iak")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SettingsButton" type="TextureButton" parent="BackToMenuButton"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = 48.0
+offset_right = 24.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("27_daiio")
+texture_pressed = ExtResource("28_2nns1")
+texture_hover = ExtResource("29_g66lq")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SkillMenu" parent="." instance=ExtResource("37_vuure")]
+visible = false
+
+[node name="Credits" parent="." instance=ExtResource("37_ywaam")]
+visible = false
+waitingTimeBetweenMessagesSeconds = 4.0
+
+[node name="SceneTransition" parent="." instance=ExtResource("27_vgg7n")]
+shaderMaterial = ExtResource("36_k3q1j")
+
+[node name="SceneTransitionWhite" parent="." instance=ExtResource("27_vgg7n")]
+visible = false
+baseColor = Color(1, 1, 1, 1)
+shaderMaterial = ExtResource("37_0alk2")
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="GameOverContent" type="Node2D" parent="."]
+
+[node name="GameOverLabel" type="RichTextLabel" parent="GameOverContent"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 136.0
+offset_right = 960.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("20_k81hq")
+theme_override_font_sizes/normal_font_size = 108
+bbcode_enabled = true
+text = "[center][color=#ff0000]Game Over[/color][/center]"
+
+[node name="ExtraElements" type="Node2D" parent="GameOverContent"]
+visible = false
+
+[node name="Record" type="RichTextLabel" parent="GameOverContent/ExtraElements"]
+offset_top = 261.0
+offset_right = 960.0
+offset_bottom = 454.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("20_k81hq")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[center]N/8 bosses defeated[/center]
+[center]K turns/boss average[/center]"
+
+[node name="BackToMenuButtonGameOver" type="PanelContainer" parent="GameOverContent/ExtraElements"]
+offset_left = 320.0
+offset_top = 432.0
+offset_right = 640.0
+offset_bottom = 496.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("7_4ff8y")
+
+[node name="Button" type="TextureButton" parent="GameOverContent/ExtraElements/BackToMenuButtonGameOver"]
+layout_mode = 2
+texture_pressed = ExtResource("8_4ev1o")
+texture_hover = ExtResource("9_ydc51")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="GameOverContent/ExtraElements/BackToMenuButtonGameOver"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("20_k81hq")
+theme_override_font_sizes/font_size = 45
+text = "BACK TO MENU"
+horizontal_alignment = 1
+
+[connection signal="characterChosenAsTarget" from="Party/PlayerParty" to="." method="_on_character_chosen_as_target"]
+[connection signal="pressed" from="Party/PartyButtonContainer/PartyChangeButton" to="." method="_on_party_change_button_pressed"]
+[connection signal="characterChosenAsTarget" from="PartySwitch/ReserveParty" to="." method="_on_character_chosen_as_target"]
+[connection signal="pressed" from="DebugButtons/SaveButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="DebugButtons/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="advanceTextClicked" from="MessageBox" to="." method="_on_message_box_advance_text_clicked"]
+[connection signal="pressed" from="BackToMenuButton/BackToMenuButton" to="." method="_on_back_to_menu_button_pressed"]
+[connection signal="credits_processed" from="Credits" to="." method="endOfCredits"]
+[connection signal="pressed" from="GameOverContent/ExtraElements/BackToMenuButtonGameOver/Button" to="." method="_on_game_over_back_to_menu_button_pressed"]

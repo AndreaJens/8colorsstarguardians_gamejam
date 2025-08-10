@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="MessageList" load_steps=2 format=3 uid="uid://darev8i8an7vd"]
+
+[ext_resource type="Script" path="res://scripts/ui/messageList.gd" id="1_0b4du"]
+
+[resource]
+script = ExtResource("1_0b4du")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://cfsf1yocl4v6o"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_35eli"]
+
+[resource]
+script = ExtResource("1_35eli")
+skillName = "Aurora Neon"
+skillUniqueName = "MagentaExecution"
+skillDescription = "Dua's ultimate Light cannon. Hits all enemies."
+elements = Array[int]([7])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 95
+hpCost = 0
+damage = 100
+atkRatio = 0.0
+spcRatio = 1.5
+defRatio = 0.5
+randomVariance = 0.2
+accuracy = 100
+speed = 0
+targetType = 4
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 6
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 2.0
+waitTimeAfterExecutionSeconds = 1.0

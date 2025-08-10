@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://cqj3awgx1u280"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_1yliy"]
+
+[resource]
+script = ExtResource("1_1yliy")
+skillName = "Energy Spark"
+skillUniqueName = "EnergyEngineMinus"
+skillDescription = "Restores SP to one ally"
+elements = Array[int]([0])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([])
+spCost = 0
+hpCost = 0
+damage = -100
+atkRatio = 0.0
+spcRatio = -2.0
+defRatio = 0.0
+randomVariance = 0.1
+accuracy = 999
+speed = 55
+targetType = 2
+damageType = 2
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 5
+targetAllyFirst = true
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 0.4
+waitTimeAfterExecutionSeconds = 1.2

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="StatusEffect" load_steps=2 format=3 uid="uid://blbtutrh6apmh"]
+
+[ext_resource type="Script" path="res://scripts/character/Status.gd" id="1_pjmk8"]
+
+[resource]
+script = ExtResource("1_pjmk8")
+effectName = "Weaken"
+shortName = "ATK/2"
+uniqueName = "Weaken"
+type = 9
+turnCount = 0
+restriction = 0
+atkModifier = 0.5
+defModifier = 1.0
+spcModifier = 0.5
+spdModifier = 1.0
+accModifier = 1.0
+evaModifier = 1.0
+hpDamagePerTick = 0
+hpDamagePerTickPercent = 0
+spDamagePerTick = 0
+spDamagePerTickPercent = 0
+negativeStatus = true
+removeAfterBattle = true
+elementDefModifier = {
+0: 1.0,
+1: 1.0,
+2: 1.0,
+3: 1.0,
+4: 1.0,
+5: 1.0,
+6: 1.0,
+7: 1.0,
+8: 1.0,
+9: 1.0
+}
+statusDefModifier = {
+0: 0.0,
+1: 0.0,
+2: 0.0,
+3: 0.0,
+4: 0.0,
+5: 0.0,
+6: 0.0,
+7: 0.0,
+8: 0.0,
+9: 0.0
+}

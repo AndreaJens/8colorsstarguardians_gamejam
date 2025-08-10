@@ -1,0 +1,136 @@
+[gd_scene load_steps=17 format=3 uid="uid://d3wr03jjge87w"]
+
+[ext_resource type="Script" path="res://scripts/character/CharacterBase.gd" id="1_ibtvj"]
+[ext_resource type="Texture2D" uid="uid://c4ar7nna2dmcy" path="res://sprites/turnListIcons/pflanzIcon.png" id="2_qqfin"]
+[ext_resource type="Resource" uid="uid://drfbnbahcwb0g" path="res://nodes/skills/poison_pollen.tres" id="3_ggi5a"]
+[ext_resource type="Resource" uid="uid://b15wu4cw68wgb" path="res://nodes/skills/sticky_bomb.tres" id="4_u75he"]
+[ext_resource type="Resource" uid="uid://dh6qg8asn7xh0" path="res://scripts/character/AI/AIPflanz.tres" id="5_607fk"]
+[ext_resource type="Script" path="res://scripts/sprites/characterSpriteManager.gd" id="6_qn32j"]
+[ext_resource type="PackedScene" uid="uid://c1ucjf7lgh3ei" path="res://ui/battle_ui_panel.tscn" id="7_lblcd"]
+[ext_resource type="Texture2D" uid="uid://brs3uhdtobwnw" path="res://sprites/pflanz.png" id="8_lb0qk"]
+[ext_resource type="Animation" uid="uid://ciei5gevxphqd" path="res://sprites/animations/waspuAttack.tres" id="9_s3ntb"]
+[ext_resource type="Animation" uid="uid://bhosfdx2qelor" path="res://sprites/animations/waspuAttack2.tres" id="11_084ou"]
+[ext_resource type="Animation" uid="uid://ccg5h5qi0jc" path="res://sprites/animations/ko.res" id="11_b6aya"]
+[ext_resource type="Animation" path="res://sprites/animations/hurtWSound.res" id="12_jnnd3"]
+[ext_resource type="PackedScene" uid="uid://b6c6ba10x5xuf" path="res://ui/damage_label.tscn" id="13_xlvic"]
+
+[sub_resource type="Animation" id="Animation_8a7ev"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8b4vn"]
+resource_name = "idle_2"
+length = 0.40001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pilia"]
+_data = {
+"RESET": SubResource("Animation_8a7ev"),
+"attack": ExtResource("9_s3ntb"),
+"hurt": ExtResource("12_jnnd3"),
+"idle": SubResource("Animation_8b4vn"),
+"ko": ExtResource("11_b6aya"),
+"special": ExtResource("11_084ou")
+}
+
+[node name="Pflanz" type="Node2D"]
+script = ExtResource("1_ibtvj")
+characterName = "Planz"
+characterUniqueName = "Pflanz"
+battleUIPanelOffset = Vector2(0, -230)
+turnListIcon = ExtResource("2_qqfin")
+skills = Array[Resource("res://scripts/character/Skill.gd")]([ExtResource("4_u75he"), ExtResource("3_ggi5a")])
+baseMaxHp = 1825
+baseMaxSp = 1400
+baseAtk = 55
+baseDef = 8
+baseSpc = 15
+baseSpd = 15
+baseEva = -20
+elemDef = Array[float]([1.0, 1.0, 2.0, 0.5, 2.0, -2.0, 0.5, -2.0, 1.5, 1.0])
+statusDef = Array[float]([0.0, 1.1, 0.9, 1.1, 1.0, 0.9, 0.0, 0.0, 0.0, 0.0])
+AIControls = ExtResource("5_607fk")
+
+[node name="SpriteManager" type="Node2D" parent="."]
+script = ExtResource("6_qn32j")
+
+[node name="TargetButton" type="TextureButton" parent="SpriteManager"]
+offset_right = 40.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BattleUIPanel" parent="SpriteManager" instance=ExtResource("7_lblcd")]
+
+[node name="CharacterSprite" type="Sprite2D" parent="SpriteManager"]
+texture_filter = 1
+position = Vector2(-128, -256)
+texture = ExtResource("8_lb0qk")
+centered = false
+hframes = 4
+vframes = 4
+frame = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpriteManager"]
+libraries = {
+"": SubResource("AnimationLibrary_pilia")
+}
+
+[node name="DamageLabel" parent="SpriteManager" instance=ExtResource("13_xlvic")]
+position = Vector2(0, -34)
+
+[node name="AudioPlayerSFX" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+
+[connection signal="mouse_entered" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_entered"]
+[connection signal="mouse_exited" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_exited"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="." method="_on_battle_ui_panel_target_button_pressed"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_pressed"]
+[connection signal="targetButtonPressed" from="SpriteManager/BattleUIPanel" to="." method="_on_battle_ui_panel_target_button_pressed"]

@@ -1,0 +1,293 @@
+[gd_scene load_steps=8 format=3 uid="uid://bo738t368u5hw"]
+
+[ext_resource type="Script" path="res://scripts/ui/SkillMenu.gd" id="1_5g1ne"]
+[ext_resource type="StyleBox" uid="uid://v8l0r8ydcb2u" path="res://ui/styles/panelStyle.tres" id="1_72yaf"]
+[ext_resource type="Script" path="res://scripts/ui/SingleLineTextWindow.gd" id="2_vi3u0"]
+[ext_resource type="FontFile" uid="uid://dvjg2bxdgqmkx" path="res://font/VT323-Regular.ttf" id="3_ygglu"]
+[ext_resource type="Texture2D" uid="uid://djrkm1lo1kx2w" path="res://ui/buttonBase.png" id="5_f4srt"]
+[ext_resource type="Texture2D" uid="uid://cunbiu5feqemp" path="res://ui/buttonBasePress.png" id="6_yue52"]
+[ext_resource type="Script" path="res://scripts/ui/SkillButton.gd" id="7_eceuh"]
+
+[node name="SkillMenu" type="Node2D"]
+script = ExtResource("1_5g1ne")
+
+[node name="SkillNameWindow" type="PanelContainer" parent="."]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 225.0
+offset_bottom = 47.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("1_72yaf")
+script = ExtResource("2_vi3u0")
+
+[node name="TextLabel" type="RichTextLabel" parent="SkillNameWindow"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+bbcode_enabled = true
+
+[node name="SkillDescriptionWindow" type="PanelContainer" parent="."]
+offset_left = 4.0
+offset_top = 178.0
+offset_right = 225.0
+offset_bottom = 266.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("1_72yaf")
+script = ExtResource("2_vi3u0")
+fontSize = 24
+
+[node name="TextLabel" type="RichTextLabel" parent="SkillDescriptionWindow"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+bbcode_enabled = true
+
+[node name="SkillList" type="Node2D" parent="."]
+
+[node name="SkillListWindow" type="PanelContainer" parent="SkillList"]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 225.0
+offset_bottom = 174.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_72yaf")
+script = ExtResource("2_vi3u0")
+
+[node name="SkillButton1" type="TextureButton" parent="SkillList"]
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 225.0
+offset_bottom = 38.0
+texture_pressed = ExtResource("5_f4srt")
+texture_hover = ExtResource("6_yue52")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_eceuh")
+
+[node name="SkillName1" type="RichTextLabel" parent="SkillList"]
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 160.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "SkillName1"
+
+[node name="SkillCost1" type="RichTextLabel" parent="SkillList"]
+offset_left = 98.0
+offset_top = 9.0
+offset_right = 223.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "[right]999 SP"
+
+[node name="SkillButton2" type="TextureButton" parent="SkillList"]
+offset_left = 4.0
+offset_top = 40.0
+offset_right = 225.0
+offset_bottom = 70.0
+texture_pressed = ExtResource("5_f4srt")
+texture_hover = ExtResource("6_yue52")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_eceuh")
+
+[node name="SkillName2" type="RichTextLabel" parent="SkillList"]
+offset_left = 6.0
+offset_top = 41.0
+offset_right = 160.0
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "SkillName1"
+
+[node name="SkillCost2" type="RichTextLabel" parent="SkillList"]
+offset_left = 98.0
+offset_top = 41.0
+offset_right = 223.0
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "[right]999 SP"
+
+[node name="SkillButton3" type="TextureButton" parent="SkillList"]
+offset_left = 4.0
+offset_top = 71.0
+offset_right = 225.0
+offset_bottom = 101.0
+texture_pressed = ExtResource("5_f4srt")
+texture_hover = ExtResource("6_yue52")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_eceuh")
+
+[node name="SkillName3" type="RichTextLabel" parent="SkillList"]
+offset_left = 6.0
+offset_top = 73.0
+offset_right = 160.0
+offset_bottom = 105.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "SkillName1"
+
+[node name="SkillCost3" type="RichTextLabel" parent="SkillList"]
+offset_left = 98.0
+offset_top = 73.0
+offset_right = 223.0
+offset_bottom = 105.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "[right]999 SP"
+
+[node name="SkillButton4" type="TextureButton" parent="SkillList"]
+offset_left = 4.0
+offset_top = 103.0
+offset_right = 225.0
+offset_bottom = 133.0
+texture_pressed = ExtResource("5_f4srt")
+texture_hover = ExtResource("6_yue52")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_eceuh")
+
+[node name="SkillName4" type="RichTextLabel" parent="SkillList"]
+offset_left = 6.0
+offset_top = 105.0
+offset_right = 160.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "SkillName1"
+
+[node name="SkillCost4" type="RichTextLabel" parent="SkillList"]
+offset_left = 98.0
+offset_top = 105.0
+offset_right = 223.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "[right]999 SP"
+
+[node name="SkillButton5" type="TextureButton" parent="SkillList"]
+offset_left = 4.0
+offset_top = 136.0
+offset_right = 225.0
+offset_bottom = 166.0
+texture_pressed = ExtResource("5_f4srt")
+texture_hover = ExtResource("6_yue52")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_eceuh")
+
+[node name="SkillName5" type="RichTextLabel" parent="SkillList"]
+offset_left = 6.0
+offset_top = 137.0
+offset_right = 160.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "SkillName1"
+
+[node name="SkillCost5" type="RichTextLabel" parent="SkillList"]
+offset_left = 98.0
+offset_top = 137.0
+offset_right = 223.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_font = ExtResource("3_ygglu")
+theme_override_fonts/italics_font = ExtResource("3_ygglu")
+theme_override_fonts/bold_italics_font = ExtResource("3_ygglu")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/bold_italics_font_size = 26
+bbcode_enabled = true
+text = "[right]999 SP"

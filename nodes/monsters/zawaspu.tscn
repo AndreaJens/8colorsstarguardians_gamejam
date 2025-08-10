@@ -1,0 +1,137 @@
+[gd_scene load_steps=18 format=3 uid="uid://b8lrcxs5myj7o"]
+
+[ext_resource type="Script" path="res://scripts/character/CharacterBase.gd" id="1_pyqnk"]
+[ext_resource type="Texture2D" uid="uid://dc22kjjdwri1n" path="res://sprites/turnListIcons/zawasIcon.png" id="2_dmjme"]
+[ext_resource type="Resource" uid="uid://dga7ptpg6emm8" path="res://nodes/skills/napalmFlare.tres" id="3_mqdxc"]
+[ext_resource type="Resource" uid="uid://dhlnmjdwlawea" path="res://nodes/skills/waspCannon.tres" id="4_f7u60"]
+[ext_resource type="Resource" uid="uid://cwnwgai8qsgj5" path="res://nodes/skills/napalmRain.tres" id="4_p21w8"]
+[ext_resource type="Script" path="res://scripts/sprites/characterSpriteManager.gd" id="5_xr5rh"]
+[ext_resource type="Resource" uid="uid://bq76t43dpt6hn" path="res://scripts/character/AI/AIZawaspu.tres" id="6_31q2h"]
+[ext_resource type="PackedScene" uid="uid://c1ucjf7lgh3ei" path="res://ui/battle_ui_panel.tscn" id="6_vhvwt"]
+[ext_resource type="Texture2D" uid="uid://5srlwbqtjvy4" path="res://sprites/zawaspu.png" id="7_lx4pj"]
+[ext_resource type="Animation" uid="uid://cudy17mblmf4o" path="res://sprites/animations/waspuCannon.tres" id="7_on0oe"]
+[ext_resource type="Animation" uid="uid://ccg5h5qi0jc" path="res://sprites/animations/ko.res" id="10_vtflf"]
+[ext_resource type="Animation" uid="uid://bhosfdx2qelor" path="res://sprites/animations/waspuAttack2.tres" id="12_0nktj"]
+[ext_resource type="PackedScene" uid="uid://b6c6ba10x5xuf" path="res://ui/damage_label.tscn" id="12_gy8i4"]
+[ext_resource type="Animation" path="res://sprites/animations/hurtWSound.res" id="13_q0yot"]
+
+[sub_resource type="Animation" id="Animation_8a7ev"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8b4vn"]
+resource_name = "idle_2"
+length = 0.40001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pilia"]
+_data = {
+"RESET": SubResource("Animation_8a7ev"),
+"attack": ExtResource("12_0nktj"),
+"hurt": ExtResource("13_q0yot"),
+"idle": SubResource("Animation_8b4vn"),
+"ko": ExtResource("10_vtflf"),
+"special": ExtResource("7_on0oe")
+}
+
+[node name="Zawaspu" type="Node2D"]
+script = ExtResource("1_pyqnk")
+characterName = "Zawas"
+characterUniqueName = "Zawaspu"
+battleUIPanelOffset = Vector2(0, -230)
+turnListIcon = ExtResource("2_dmjme")
+skills = Array[Resource("res://scripts/character/Skill.gd")]([ExtResource("3_mqdxc"), ExtResource("4_p21w8"), ExtResource("4_f7u60")])
+baseMaxHp = 2050
+baseMaxSp = 1650
+baseAtk = 50
+baseDef = 4
+baseSpc = 25
+baseSpd = 12
+baseEva = -5
+elemDef = Array[float]([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.3, 1.0, 1.0, 1.0])
+statusDef = Array[float]([0.0, 1.1, 0.9, 1.1, 1.0, 0.9, 0.0, 0.0])
+AIControls = ExtResource("6_31q2h")
+
+[node name="SpriteManager" type="Node2D" parent="."]
+script = ExtResource("5_xr5rh")
+
+[node name="TargetButton" type="TextureButton" parent="SpriteManager"]
+offset_right = 40.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BattleUIPanel" parent="SpriteManager" instance=ExtResource("6_vhvwt")]
+
+[node name="CharacterSprite" type="Sprite2D" parent="SpriteManager"]
+texture_filter = 1
+position = Vector2(-128, -256)
+texture = ExtResource("7_lx4pj")
+centered = false
+hframes = 4
+vframes = 4
+frame = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpriteManager"]
+libraries = {
+"": SubResource("AnimationLibrary_pilia")
+}
+
+[node name="DamageLabel" parent="SpriteManager" instance=ExtResource("12_gy8i4")]
+position = Vector2(0, -34)
+
+[node name="AudioPlayerSFX" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+
+[connection signal="mouse_entered" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_entered"]
+[connection signal="mouse_exited" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_mouse_exited"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="." method="_on_battle_ui_panel_target_button_pressed"]
+[connection signal="pressed" from="SpriteManager/TargetButton" to="SpriteManager" method="_on_target_button_pressed"]
+[connection signal="targetButtonPressed" from="SpriteManager/BattleUIPanel" to="." method="_on_battle_ui_panel_target_button_pressed"]

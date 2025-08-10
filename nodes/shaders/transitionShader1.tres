@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://b0talsew7n8rw"]
+
+[ext_resource type="Texture2D" uid="uid://de8ng76263quf" path="res://sprites/transitions/transitionMask2.png" id="1_lnks5"]
+
+[sub_resource type="Shader" id="Shader_wfjvf"]
+code = "shader_type canvas_item;
+uniform sampler2D transitionSprite;
+uniform vec4 color : source_color = vec4(1.0);
+uniform float t;
+
+void fragment() {
+  float threshold = texture(transitionSprite, UV).r;
+  if(threshold < t)
+    discard;
+  COLOR = color;
+}"
+
+[resource]
+shader = SubResource("Shader_wfjvf")
+shader_parameter/color = Color(0, 0, 0, 0)
+shader_parameter/t = 0.0
+shader_parameter/transitionSprite = ExtResource("1_lnks5")

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://butnr0dwub8gb"]
+
+[ext_resource type="Script" path="res://scripts/character/AI/AIDragatoR.gd" id="1_6apa6"]
+
+[resource]
+script = ExtResource("1_6apa6")

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=3 format=3 uid="uid://crjk3lp87ctgj"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_4uuak"]
+[ext_resource type="Resource" uid="uid://blbtutrh6apmh" path="res://nodes/status/weaken.tres" id="2_st45c"]
+
+[resource]
+script = ExtResource("1_4uuak")
+skillName = "Shell Cannon"
+skillUniqueName = "Shell Cannon"
+skillDescription = "Hits all targets for massive damage."
+elements = Array[int]([9])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([ExtResource("2_st45c")])
+removesStatusEffects = Array[int]([])
+spCost = 350
+hpCost = 0
+damage = 0
+atkRatio = 2.0
+spcRatio = 0.0
+defRatio = 0.0
+randomVariance = 0.1
+accuracy = 155
+speed = 1000
+targetType = 4
+damageType = 3
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 6
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 2.0
+waitTimeAfterExecutionSeconds = 1.0

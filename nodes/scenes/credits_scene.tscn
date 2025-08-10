@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://kdblmooq36fm"]
+
+[ext_resource type="Script" path="res://nodes/scenes/credits_scene.gd" id="1_itmq1"]
+[ext_resource type="Texture2D" uid="uid://bofhe7c6jur55" path="res://sprites/backgroundBase2.png" id="1_sfxfq"]
+[ext_resource type="Resource" uid="uid://darev8i8an7vd" path="res://scripts/ui/messageListFull.tres" id="2_bsea5"]
+[ext_resource type="FontFile" uid="uid://dvjg2bxdgqmkx" path="res://font/VT323-Regular.ttf" id="2_kni6r"]
+[ext_resource type="PackedScene" uid="uid://d4k6u3qok26j1" path="res://nodes/characters/sentaiRed.tscn" id="3_1mh4l"]
+[ext_resource type="PackedScene" uid="uid://cllijsk44k0w4" path="res://nodes/characters/sentaiYellow.tscn" id="4_q0s5e"]
+[ext_resource type="PackedScene" uid="uid://c6vvo1uevqtl5" path="res://nodes/characters/sentaiGreen.tscn" id="5_5v3qx"]
+[ext_resource type="PackedScene" uid="uid://dg035ggqdkrqv" path="res://nodes/characters/sentaiBlue.tscn" id="6_redal"]
+[ext_resource type="PackedScene" uid="uid://btgg7ykfr14g8" path="res://nodes/characters/sentaiMagenta.tscn" id="7_coou1"]
+
+[node name="credits" type="Node2D"]
+script = ExtResource("1_itmq1")
+messageList = ExtResource("2_bsea5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_sfxfq")
+centered = false
+
+[node name="CreditsLabel" type="RichTextLabel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 160.0
+offset_top = 64.0
+offset_right = 800.0
+offset_bottom = 384.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_kni6r")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+
+[node name="Characters" type="Node2D" parent="."]
+
+[node name="SentaiRed" parent="Characters" instance=ExtResource("3_1mh4l")]
+
+[node name="SentaiYellow" parent="Characters" instance=ExtResource("4_q0s5e")]
+
+[node name="SentaiGreen" parent="Characters" instance=ExtResource("5_5v3qx")]
+
+[node name="SentaiBlue" parent="Characters" instance=ExtResource("6_redal")]
+
+[node name="SentaiMagenta" parent="Characters" instance=ExtResource("7_coou1")]

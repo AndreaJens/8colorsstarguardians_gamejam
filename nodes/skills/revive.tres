@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://bm2bgvwgson1l"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_8gj7h"]
+
+[resource]
+script = ExtResource("1_8gj7h")
+skillName = "Mass Energize"
+skillUniqueName = "MassRevive"
+skillDescription = "Raises all KOed allies"
+elements = Array[int]([])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([1])
+spCost = 200
+hpCost = 0
+damage = -300
+atkRatio = 0.0
+spcRatio = 0.0
+defRatio = 0.0
+randomVariance = 0.15
+accuracy = 999
+speed = 50
+targetType = 5
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 5
+targetAllyFirst = true
+targetDeadBattlers = true
+fractionVampirizedDamage = 0.5
+repetitionTimes = 1
+durationSeconds = 1.0
+waitTimeAfterExecutionSeconds = 1.0

@@ -1,0 +1,175 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8q7jgc7elld4"]
+
+[ext_resource type="FontFile" uid="uid://dvjg2bxdgqmkx" path="res://font/VT323-Regular.ttf" id="1_edjc1"]
+[ext_resource type="Script" path="res://scripts/ui/turn_list.gd" id="1_jfv40"]
+
+[node name="TurnList" type="Node2D"]
+script = ExtResource("1_jfv40")
+
+[node name="TurnPortrait1" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel1" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait2" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel2" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait3" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel3" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait4" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel4" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait5" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel5" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait6" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel6" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait7" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel7" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait8" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel8" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait9" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel9" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait10" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel10" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait11" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel11" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2
+
+[node name="TurnPortrait12" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_right = 160.0
+offset_bottom = 32.0
+
+[node name="TurnLabel12" type="Label" parent="."]
+offset_left = -2.0
+offset_right = 63.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_edjc1")
+theme_override_font_sizes/font_size = 32
+text = "Turn#"
+horizontal_alignment = 2

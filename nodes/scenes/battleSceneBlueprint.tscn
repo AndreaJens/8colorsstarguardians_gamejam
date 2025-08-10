@@ -1,0 +1,156 @@
+[gd_scene load_steps=19 format=3 uid="uid://bgmxjrn4jtxp5"]
+
+[ext_resource type="Texture2D" uid="uid://bofhe7c6jur55" path="res://sprites/backgroundBase2.png" id="1_2lq8a"]
+[ext_resource type="FontFile" uid="uid://dvjg2bxdgqmkx" path="res://font/VT323-Regular.ttf" id="2_wnn58"]
+[ext_resource type="Script" path="res://scripts/character/Party.gd" id="3_poihi"]
+[ext_resource type="Script" path="res://scripts/battle/battleManager.gd" id="4_q0o6t"]
+[ext_resource type="AudioStream" uid="uid://dxjv0a0n1mmtl" path="res://sounds/tm2_mind000.ogg" id="5_mfflb"]
+[ext_resource type="AudioStream" uid="uid://b22kn4l33y0xu" path="res://sounds/tm2_mind001.ogg" id="6_7q4ng"]
+[ext_resource type="PackedScene" uid="uid://bo738t368u5hw" path="res://ui/skill_menu.tscn" id="7_1aggq"]
+[ext_resource type="AudioStream" uid="uid://bgtbwasxs3avb" path="res://sounds/Cursor.ogg" id="7_q86ch"]
+[ext_resource type="PackedScene" uid="uid://c8q7jgc7elld4" path="res://ui/turn_list.tscn" id="8_110ao"]
+[ext_resource type="AudioStream" uid="uid://dee4lisdi4j46" path="res://music/GOGO.mp3" id="9_07fat"]
+[ext_resource type="AudioStream" uid="uid://cjs5y7flrmm4m" path="res://music/GOGO3.mp3" id="9_8ryqf"]
+[ext_resource type="PackedScene" uid="uid://cxnie57mlrcq1" path="res://nodes/scenes/transition1Shader.tscn" id="10_cei87"]
+[ext_resource type="StyleBox" uid="uid://c3q7evskt4dmd" path="res://ui/styles/panelStyleBattleUI.tres" id="12_jk4wm"]
+[ext_resource type="Texture2D" uid="uid://djrkm1lo1kx2w" path="res://ui/buttonBase.png" id="13_37k27"]
+[ext_resource type="Texture2D" uid="uid://cunbiu5feqemp" path="res://ui/buttonBasePress.png" id="14_kqh4y"]
+
+[sub_resource type="Animation" id="Animation_tva7w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MusicPlayer:pitch_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_8oxwy"]
+resource_name = "pitch_shift"
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MusicPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [],
+"times": PackedFloat32Array()
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MusicPlayer:pitch_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iqsnt"]
+_data = {
+"RESET": SubResource("Animation_tva7w"),
+"pitch_shift": SubResource("Animation_8oxwy")
+}
+
+[node name="TestScenario" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_2lq8a")
+centered = false
+
+[node name="TurnLabel" type="RichTextLabel" parent="Background"]
+offset_right = 311.0
+offset_bottom = 55.0
+theme_override_fonts/normal_font = ExtResource("2_wnn58")
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "Turn X"
+metadata/_edit_use_anchors_ = true
+
+[node name="EnemyParty" type="Node2D" parent="."]
+position = Vector2(471, 252)
+script = ExtResource("3_poihi")
+
+[node name="PlayerParty" type="Node2D" parent="."]
+position = Vector2(475, 485)
+script = ExtResource("3_poihi")
+screenPosition = Vector2(480, 360)
+
+[node name="BattleManager" type="Node" parent="." node_paths=PackedStringArray("playerParty", "enemyParty", "turnLabel", "skillMenu", "turnList", "retreatButton", "soundPlayer", "musicPlayer", "animationPlayer", "sceneTransition", "backgroundNode")]
+script = ExtResource("4_q0o6t")
+playerParty = NodePath("../PlayerParty")
+enemyParty = NodePath("../EnemyParty")
+turnLabel = NodePath("../Background/TurnLabel")
+skillMenu = NodePath("../SkillMenu")
+turnList = NodePath("../TurnList")
+retreatButton = NodePath("../EscapeButton")
+victoryChime = ExtResource("5_mfflb")
+defeatChime = ExtResource("6_7q4ng")
+menuDecisionSFX = ExtResource("7_q86ch")
+soundPlayer = NodePath("../SoundPlayer")
+musicPlayer = NodePath("../MusicPlayer")
+battleMusic = ExtResource("9_07fat")
+battleMusicFinal = ExtResource("9_8ryqf")
+animationPlayer = NodePath("../AnimationPlayer")
+sceneTransition = NodePath("../SceneTransition")
+backgroundNode = NodePath("../Background")
+healPartiesAtBattleStart = false
+
+[node name="SkillMenu" parent="." instance=ExtResource("7_1aggq")]
+visible = false
+position = Vector2(1, 47)
+
+[node name="TurnList" parent="." instance=ExtResource("8_110ao")]
+position = Vector2(800, 4)
+
+[node name="SoundPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_iqsnt")
+}
+
+[node name="SceneTransition" parent="." instance=ExtResource("10_cei87")]
+visible = false
+
+[node name="EscapeButton" type="Node2D" parent="."]
+visible = false
+position = Vector2(820, 462)
+
+[node name="Container" type="PanelContainer" parent="EscapeButton"]
+offset_top = 10.0
+offset_right = 132.0
+offset_bottom = 64.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("12_jk4wm")
+
+[node name="Button" type="TextureButton" parent="EscapeButton/Container"]
+layout_mode = 2
+texture_pressed = ExtResource("13_37k27")
+texture_hover = ExtResource("14_kqh4y")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="EscapeButton/Container"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wnn58")
+theme_override_font_sizes/font_size = 35
+text = "Retreat"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="EscapeButton/Container/Button" to="BattleManager" method="_on_retreat_button_pressed"]
+[connection signal="pressed" from="EscapeButton/Container/Button" to="SkillMenu" method="_on_retreat_button_pressed"]

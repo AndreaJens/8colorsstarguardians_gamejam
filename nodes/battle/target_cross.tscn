@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://22f38ganp1b6"]
+
+[ext_resource type="Texture2D" uid="uid://n78760ihbn4w" path="res://sprites/target.png" id="1_ubsgf"]
+
+[node name="TargetCross" type="Sprite2D"]
+texture_filter = 1
+position = Vector2(0, -50)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ubsgf")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://b4q1yu62wksju"]
+
+[ext_resource type="Script" path="res://scripts/character/Skill.gd" id="1_51826"]
+
+[resource]
+script = ExtResource("1_51826")
+skillName = "Burning Pyre"
+skillUniqueName = "BurningPyre"
+skillDescription = "Hits all, including self. Heavy Fire damage."
+elements = Array[int]([2])
+statusEffects = Array[Resource("res://scripts/character/Status.gd")]([])
+removesStatusEffects = Array[int]([6])
+spCost = 300
+hpCost = 0
+damage = 10
+atkRatio = 0.0
+spcRatio = 1.2
+defRatio = 1.3
+randomVariance = 0.1
+accuracy = 900
+speed = 100
+targetType = 6
+damageType = 1
+userAnimationId = 0
+targetAnimationId = 0
+skillCastAnimation = 5
+targetAllyFirst = false
+targetDeadBattlers = false
+fractionVampirizedDamage = 0.0
+repetitionTimes = 1
+durationSeconds = 1.0
+waitTimeAfterExecutionSeconds = 1.8
